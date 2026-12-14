@@ -24,7 +24,6 @@
 - Slate's Shipyard supplies launch pads, not a vehicle. Do not describe the current pad as a working custom-ship builder.
 - No in-game test has run; the Windows game could not be launched from the Linux workspace.
 - The source compiled with Mono against the mounted Windows game assemblies, but `dotnet build` was not run here.
-- No `LICENSE` is present. Public visibility does not grant reuse rights; ask the owner before adding a license.
 
 ## Next steps
 
