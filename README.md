@@ -27,7 +27,18 @@ New Horizons 1.29.9 and Slate's Shipyard 0.2.1 are installed in the mounted Wind
 
 ## Build and install
 
-Run `dotnet build`. Copy the complete output folder to the active OWML `Mods/CoderKearns.OuterWildsScrapyard` directory. Keep New Horizons and Slate's Shipyard enabled.
+Close Outer Wilds before installing. Build the mod with `dotnet build`; the complete package is written to `bin/Debug`.
+
+Copy the package into OWML's mod directory:
+
+```sh
+dotnet build
+MOD="$HOME/.local/share/OuterWildsModManager/OWML/Mods/CoderKearns.OuterWildsScrapyard"
+mkdir -p "$MOD"
+cp -a bin/Debug/. "$MOD/"
+```
+
+If OWML uses another location, set `MOD` to that installation's `OWML/Mods/CoderKearns.OuterWildsScrapyard` directory. Copy the full output, including `manifest.json` and `planets/`. Copying over an existing install preserves user `config.json`. Keep New Horizons and Slate's Shipyard enabled.
 
 ## In-game check
 

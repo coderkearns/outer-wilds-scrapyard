@@ -4,7 +4,7 @@
   "Base": {
     "groundSize": 80,
     "surfaceSize": 80,
-    "surfaceGravity": 2
+    "surfaceGravity": 4
   },
   "Orbit": {
     "primaryBody": "Brittle Hollow",
@@ -22,8 +22,8 @@
         "path": "Moon_Body/Sector_THM/Interactables_THM/Prefab_HEA_Recorder/Props_HEA_Recorder_Geo",
         "position": {
           "x": 0,
-          "y": 0,
-          "z": 80
+          "y": 80,
+          "z": 0
         },
         "alignRadial": true,
         "item": {
