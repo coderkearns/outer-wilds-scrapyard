@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ow-mods/owml/refs/heads/master/schemas/manifest_schema.json",
+  "filename": "OuterWildsScrapyard.dll",
+  "author": "CoderKearns",
+  "name": "Outer Wilds Scrapyard",
+  "uniqueName": "CoderKearns.OuterWildsScrapyard",
+  "version": "0.1.0",
+  "owmlVersion": "2.16.3",
+  "dependencies": ["xen.NewHorizons", "Locochoco.SlateShipyard"]
+}

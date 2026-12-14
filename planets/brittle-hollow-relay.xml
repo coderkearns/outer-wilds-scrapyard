@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AstroObjectEntry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/shiplog_schema.xsd">
+  <ID>BRITTLE_HOLLOW_RELAY</ID>
+  <Entry>
+    <ID>SCRAPYARD_BLUEPRINTS</ID>
+    <Name>Ship Blueprints</Name>
+    <Curiosity>SCRAPYARD_BLUEPRINTS</Curiosity>
+    <IsCuriosity />
+    <ExploreFact>
+      <ID>SCRAPYARD_GYROSCOPE_BLUEPRINT</ID>
+      <Text>A Hearthian analysis derives a rotational-stability design from the Owlks' rotating ringworld aboard the Stranger.</Text>
+    </ExploreFact>
+  </Entry>
+</AstroObjectEntry>

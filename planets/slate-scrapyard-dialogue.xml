@@ -1,0 +1,35 @@
+<DialogueTree xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/dialogue_schema.xsd">
+  <NameField>Slate</NameField>
+  <DialogueNode>
+    <Name>Scientist5</Name>
+    <DialogueOptionsList>
+      <DialogueOption>
+        <RequiredLogCondition>SCRAPYARD_ENGINE_BLUEPRINT</RequiredLogCondition>
+        <CancelledPersistentCondition>SCRAPYARD_ENGINE_REPORTED</CancelledPersistentCondition>
+        <Text>I found a Nomai engine design.</Text>
+        <DialogueTarget>SCRAPYARD_ENGINE_REPORT</DialogueTarget>
+      </DialogueOption>
+      <DialogueOption>
+        <RequiredLogCondition>SCRAPYARD_GYROSCOPE_BLUEPRINT</RequiredLogCondition>
+        <CancelledPersistentCondition>SCRAPYARD_GYROSCOPE_REPORTED</CancelledPersistentCondition>
+        <Text>I found an Owlk rotational-stability design.</Text>
+        <DialogueTarget>SCRAPYARD_GYROSCOPE_REPORT</DialogueTarget>
+      </DialogueOption>
+    </DialogueOptionsList>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_ENGINE_REPORT</Name>
+    <Dialogue>
+      <Page>Nomai engineering, huh? I'll adapt the propulsion design to your ship's thrusters before your next launch.</Page>
+    </Dialogue>
+    <SetPersistentCondition>SCRAPYARD_ENGINE_REPORTED</SetPersistentCondition>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_GYROSCOPE_REPORT</Name>
+    <Dialogue>
+      <Page>Owlk technology from the Stranger, then? That ringworld keeps itself rotating. I can adapt its stability principles for your ship.</Page>
+    </Dialogue>
+    <SetPersistentCondition>SCRAPYARD_GYROSCOPE_REPORTED</SetPersistentCondition>
+  </DialogueNode>
+</DialogueTree>
