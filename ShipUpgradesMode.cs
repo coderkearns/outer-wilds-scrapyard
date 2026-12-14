@@ -25,6 +25,7 @@ namespace CoderKearns.OuterWildsScrapyard
         private ScreenPromptList _upperRightPromptList;
         private ScreenPrompt _togglePrompt;
         private readonly List<string> _visibleUpgradeConditions = new List<string>();
+        private readonly List<string> _visibleUpgradeDescriptions = new List<string>();
         private bool _promptAdded;
 
         internal void Configure(ICustomShipLogModesAPI api, MonoBehaviour itemList)
@@ -62,7 +63,7 @@ namespace CoderKearns.OuterWildsScrapyard
 
         public override void UpdateMode()
         {
-            _api.ItemListUpdateList(_itemList);
+            if (_api.ItemListUpdateList(_itemList) != 0) UpdateDescription();
             if (_visibleUpgradeConditions.Count == 0 || !OWInput.IsNewlyPressed(InputLibrary.interact)) return;
 
             int index = _api.ItemListGetSelectedIndex(_itemList);
@@ -81,24 +82,41 @@ namespace CoderKearns.OuterWildsScrapyard
         {
             int selectedIndex = _api.ItemListGetSelectedIndex(_itemList);
             _visibleUpgradeConditions.Clear();
+            _visibleUpgradeDescriptions.Clear();
             var items = new List<Tuple<string, bool, bool, bool>>();
 
-            AddUpgrade(items, "Nomai engine thrust", UpgradeConditions.EngineUnlocked, UpgradeConditions.EngineEnabled);
-            AddUpgrade(items, "Owlk gyroscope", UpgradeConditions.GyroscopeUnlocked, UpgradeConditions.GyroscopeEnabled);
+            AddUpgrade(items, "Nomai engine thrust", "Doubles engine thrust power.", UpgradeConditions.EngineUnlocked, UpgradeConditions.EngineEnabled);
+            AddUpgrade(items, "Owlk gyroscope", "Increases rotational thrust by 20%.", UpgradeConditions.GyroscopeUnlocked, UpgradeConditions.GyroscopeEnabled);
 
-            if (items.Count == 0) items.Add(Tuple.Create("Find blueprints to unlock upgrades", false, false, false));
+            if (items.Count == 0)
+            {
+                items.Add(Tuple.Create("Find blueprints to unlock upgrades", false, false, false));
+                _visibleUpgradeDescriptions.Add("Find blueprints and tell Slate to unlock ship upgrades.");
+            }
             selectedIndex = Mathf.Clamp(selectedIndex, 0, items.Count - 1);
             _api.ItemListSetItems(_itemList, items);
             _api.ItemListSetSelectedIndex(_itemList, selectedIndex);
             _api.ItemListUpdateListUI(_itemList);
+            UpdateDescription();
         }
 
-        private void AddUpgrade(List<Tuple<string, bool, bool, bool>> items, string label, string unlockedCondition, string enabledCondition)
+        private void UpdateDescription()
+        {
+            _api.ItemListDescriptionFieldClear(_itemList);
+            int selectedIndex = _api.ItemListGetSelectedIndex(_itemList);
+            if (selectedIndex >= 0 && selectedIndex < _visibleUpgradeDescriptions.Count)
+            {
+                _api.ItemListDescriptionFieldGetNextItem(_itemList).DisplayText(_visibleUpgradeDescriptions[selectedIndex]);
+            }
+        }
+
+        private void AddUpgrade(List<Tuple<string, bool, bool, bool>> items, string label, string description, string unlockedCondition, string enabledCondition)
         {
             if (!PlayerData.GetPersistentCondition(unlockedCondition)) return;
 
             bool enabled = PlayerData.GetPersistentCondition(enabledCondition);
             _visibleUpgradeConditions.Add(enabledCondition);
+            _visibleUpgradeDescriptions.Add(description);
             items.Add(Tuple.Create(label + (enabled ? ": ON" : ": OFF"), false, false, false));
         }
 

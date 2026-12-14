@@ -89,7 +89,7 @@ namespace CoderKearns.OuterWildsScrapyard
             if (_modeSetupRequested || _shipLogModes == null) return;
             _modeSetupRequested = true;
 
-            _shipLogModes.ItemListMake(false, false, itemList =>
+            _shipLogModes.ItemListMake(false, true, itemList =>
             {
                 var mode = itemList.gameObject.AddComponent<ShipUpgradesMode>();
                 mode.Configure(_shipLogModes, itemList);

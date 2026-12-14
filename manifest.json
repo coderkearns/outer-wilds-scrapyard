@@ -4,7 +4,7 @@
   "author": "CoderKearns",
   "name": "Outer Wilds Scrapyard",
   "uniqueName": "CoderKearns.OuterWildsScrapyard",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "owmlVersion": "2.16.3",
   "dependencies": ["xen.NewHorizons", "dgarro.CustomShipLogModes"]
 }

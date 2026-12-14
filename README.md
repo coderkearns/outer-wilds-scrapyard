@@ -7,14 +7,14 @@ Outer Wilds Scrapyard adds two ship upgrades, found as physical blueprints and i
 1. Pick up a blueprint and keep holding it.
 2. Talk to Slate and choose **I found a blueprint!**
 3. Read his installation dialogue.
-4. Open the **Ship Upgrades** ship-log mode and select an upgrade.
+4. Open the **Ship Upgrades** ship-log mode and select an upgrade to read its description.
 5. Press Interact to switch it on or off.
 
 Unlocked upgrades persist per save. Both start off.
 
 ## Upgrade effects
 
-- **Nomai engine thrust**: increases translational thrust by 25%.
+- **Nomai engine thrust**: doubles engine thrust power.
 - **Owlk gyroscope**: increases rotational thrust by 20%.
 
 ## Blueprint locations
