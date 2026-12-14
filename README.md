@@ -2,6 +2,24 @@
 
 Outer Wilds Scrapyard adds two ship upgrades, found as physical blueprints and installed through Slate.
 
+## Install from a GitHub release
+
+1. Close Outer Wilds.
+2. Download `CoderKearns.OuterWildsScrapyard.zip` from the [latest GitHub release](https://github.com/coderkearns/outer-wilds-scrapyard/releases/latest).
+3. Extract the ZIP contents into `OWML/Mods/CoderKearns.OuterWildsScrapyard/`. The archive has `manifest.json` at its root.
+4. In OWML Mod Manager, install and enable New Horizons and Custom Ship Log Modes.
+
+On Linux, the default OWML path and install command are:
+
+```sh
+OWML="${OWML:-$HOME/.local/share/OuterWildsModManager/OWML}"
+MOD="$OWML/Mods/CoderKearns.OuterWildsScrapyard"
+mkdir -p "$MOD"
+unzip -o CoderKearns.OuterWildsScrapyard.zip -d "$MOD"
+```
+
+For upgrades, remove obsolete files from the existing mod folder before extracting. Preserve `config.json` if you need its settings.
+
 ## Progression
 
 1. Pick up a blueprint and keep holding it.
