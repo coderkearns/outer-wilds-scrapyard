@@ -1,4 +1,6 @@
 using System.Reflection;
+using CustomShipLogModes.API;
+using HarmonyLib;
 using OWML.Common;
 using OWML.ModHelper;
 using UnityEngine;
@@ -14,49 +16,44 @@ namespace CoderKearns.OuterWildsScrapyard
         private static readonly FieldInfo MaxRotationalThrustField =
             typeof(ThrusterModel).GetField("_maxRotationalThrust", BindingFlags.Instance | BindingFlags.NonPublic);
 
+        internal static OuterWildsScrapyard Instance { get; private set; }
+
+        private ICustomShipLogModesAPI _shipLogModes;
         private bool _inSolarSystem;
-        private bool _engineUpgradeApplied;
-        private bool _gyroscopeUpgradeApplied;
+        private bool _modeSetupRequested;
         private float _nextCheckTime;
-        private INewHorizons _newHorizons;
-        private ISlateShipyardAPI _slateShipyard;
-        private GameObject _shipyardBody;
+        private ThrusterModel _cachedModel;
+        private float _baseTranslationalThrust;
+        private float _baseRotationalThrust;
 
         public void Start()
         {
+            Instance = this;
             ModHelper.Console.WriteLine("Outer Wilds Scrapyard loaded.", MessageType.Success);
 
-            _newHorizons = ModHelper.Interaction.TryGetModApi<INewHorizons>("xen.NewHorizons");
-            if (_newHorizons == null)
+            var newHorizons = ModHelper.Interaction.TryGetModApi<INewHorizons>("xen.NewHorizons");
+            if (newHorizons == null)
             {
-                ModHelper.Console.WriteLine("New Horizons API unavailable; scrapyard content was not loaded.", MessageType.Error);
+                ModHelper.Console.WriteLine("New Horizons API unavailable; blueprint content was not loaded.", MessageType.Error);
                 return;
             }
 
-            _slateShipyard = ModHelper.Interaction.TryGetModApi<ISlateShipyardAPI>("Locochoco.SlateShipyard");
-            if (_slateShipyard == null)
+            newHorizons.LoadConfigs(this);
+            _shipLogModes = ModHelper.Interaction.TryGetModApi<ICustomShipLogModesAPI>("dgarro.CustomShipLogModes");
+            if (_shipLogModes == null)
             {
-                ModHelper.Console.WriteLine("Slate's Shipyard API unavailable; workshop was not spawned.", MessageType.Error);
-                return;
+                ModHelper.Console.WriteLine("Custom Ship Log Modes API unavailable; Ship Upgrades mode was not registered.", MessageType.Error);
             }
 
-            _newHorizons.GetBodyLoadedEvent().AddListener(OnBodyLoaded);
-            _newHorizons.LoadConfigs(this);
-            OnCompleteSceneLoad(OWScene.TitleScreen, OWScene.TitleScreen);
+            Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly());
+            LoadManager.OnStartSceneLoad += OnStartSceneLoad;
             LoadManager.OnCompleteSceneLoad += OnCompleteSceneLoad;
         }
 
         public void Update()
         {
-            if (!_inSolarSystem || _engineUpgradeApplied || Time.unscaledTime < _nextCheckTime) return;
+            if (!_inSolarSystem || Time.unscaledTime < _nextCheckTime) return;
             _nextCheckTime = Time.unscaledTime + 1f;
-
-            var shipLog = Object.FindObjectOfType<ShipLogManager>();
-            if (shipLog == null) return;
-
-            var engineBlueprintKnown = shipLog.IsFactRevealed("SCRAPYARD_ENGINE_BLUEPRINT");
-            var gyroscopeBlueprintKnown = shipLog.IsFactRevealed("SCRAPYARD_GYROSCOPE_BLUEPRINT");
-            if (!engineBlueprintKnown && !gyroscopeBlueprintKnown) return;
 
             var component = Object.FindObjectOfType<ShipThrusterComponent>();
             if (component == null) return;
@@ -64,54 +61,68 @@ namespace CoderKearns.OuterWildsScrapyard
             var model = ThrusterModelField.GetValue(component) as ThrusterModel;
             if (model == null) return;
 
-            if (engineBlueprintKnown && !_engineUpgradeApplied)
+            if (model != _cachedModel)
             {
-                var thrust = (float)MaxTranslationalThrustField.GetValue(model);
-                MaxTranslationalThrustField.SetValue(model, thrust * 1.25f);
-                _engineUpgradeApplied = true;
-                ModHelper.Console.WriteLine("Nomai engine design installed: translational thrust increased by 25%.", MessageType.Success);
+                _cachedModel = model;
+                _baseTranslationalThrust = (float)MaxTranslationalThrustField.GetValue(model);
+                _baseRotationalThrust = (float)MaxRotationalThrustField.GetValue(model);
             }
 
-            if (gyroscopeBlueprintKnown && !_gyroscopeUpgradeApplied)
+            bool engineEnabled = PlayerData.GetPersistentCondition(UpgradeConditions.EngineUnlocked) &&
+                                 PlayerData.GetPersistentCondition(UpgradeConditions.EngineEnabled);
+            bool gyroscopeEnabled = PlayerData.GetPersistentCondition(UpgradeConditions.GyroscopeUnlocked) &&
+                                    PlayerData.GetPersistentCondition(UpgradeConditions.GyroscopeEnabled);
+
+            SetThrust(MaxTranslationalThrustField, model, _baseTranslationalThrust, engineEnabled ? 2f : 1f);
+            SetThrust(MaxRotationalThrustField, model, _baseRotationalThrust, gyroscopeEnabled ? 1.2f : 1f);
+        }
+
+        private static void SetThrust(FieldInfo field, ThrusterModel model, float baseline, float multiplier)
+        {
+            float desired = baseline * multiplier;
+            float current = (float)field.GetValue(model);
+            if (!Mathf.Approximately(current, desired)) field.SetValue(model, desired);
+        }
+
+        internal void SetupShipUpgradesMode()
+        {
+            if (_modeSetupRequested || _shipLogModes == null) return;
+            _modeSetupRequested = true;
+
+            _shipLogModes.ItemListMake(false, false, itemList =>
             {
-                var thrust = (float)MaxRotationalThrustField.GetValue(model);
-                MaxRotationalThrustField.SetValue(model, thrust * 1.2f);
-                _gyroscopeUpgradeApplied = true;
-                ModHelper.Console.WriteLine("Owlk-derived gyroscope design installed: rotational thrust increased by 20%.", MessageType.Success);
-            }
+                var mode = itemList.gameObject.AddComponent<ShipUpgradesMode>();
+                mode.Configure(_shipLogModes, itemList);
+                _shipLogModes.AddMode(mode, () => true, () => ShipUpgradesMode.ModeName);
+            });
         }
 
-        private void OnBodyLoaded(string bodyName)
+        private void OnStartSceneLoad(OWScene previousScene, OWScene newScene)
         {
-            if (bodyName == "Scrapyard Relay") SpawnShipyard(bodyName);
+            _modeSetupRequested = false;
         }
 
-        private void SpawnShipyard(string bodyName)
-        {
-            var body = _newHorizons.GetPlanet(bodyName);
-            if (body == null || body == _shipyardBody) return;
-
-            _slateShipyard.SpawnShipyard(
-                body.transform,
-                new Vector3(0f, 0f, 80f),
-                new Vector3(90f, 0f, 0f));
-            _shipyardBody = body;
-            ModHelper.Console.WriteLine("Slate's shipyard spawned on Scrapyard Relay.", MessageType.Success);
-        }
-
-        public void OnCompleteSceneLoad(OWScene previousScene, OWScene newScene)
+        private void OnCompleteSceneLoad(OWScene previousScene, OWScene newScene)
         {
             _inSolarSystem = newScene == OWScene.SolarSystem;
-            _engineUpgradeApplied = false;
-            _gyroscopeUpgradeApplied = false;
             _nextCheckTime = 0f;
-            if (_inSolarSystem) SpawnShipyard("Scrapyard Relay");
         }
 
         public void OnDestroy()
         {
+            LoadManager.OnStartSceneLoad -= OnStartSceneLoad;
             LoadManager.OnCompleteSceneLoad -= OnCompleteSceneLoad;
-            if (_newHorizons != null) _newHorizons.GetBodyLoadedEvent().RemoveListener(OnBodyLoaded);
+            if (Instance == this) Instance = null;
+        }
+    }
+
+    [HarmonyPatch(typeof(ShipLogController), nameof(ShipLogController.LateInitialize))]
+    internal static class ShipUpgradesModePatch
+    {
+        [HarmonyPostfix]
+        private static void LateInitializePostfix()
+        {
+            OuterWildsScrapyard.Instance?.SetupShipUpgradesMode();
         }
     }
 }

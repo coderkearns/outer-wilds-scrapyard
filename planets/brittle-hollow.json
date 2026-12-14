@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "BRITTLE_HOLLOW",
+  "Props": {
+    "details": [
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_QuantumFragment/Interactables_QuantumFragment/Surface_QRock_Shard/Prefab_NOM_Whiteboard (2)/ArcSocket/Prefab_NOM_Scroll",
+        "removeComponents": true,
+        "position": {
+          "x": 0.5,
+          "y": 0.8,
+          "z": 1.5
+        },
+        "isRelativeToParent": true,
+        "parentPath": "Sector_BH/Sector_EscapePodCrashSite/Sector_CrashFragment/Interactables_CrashFragment/Prefab_NOM_Recorder/Props_NOM_Recorder",
+        "item": {
+          "name": "Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_GYROSCOPE_HELD",
+          "clearPickupConditionOnDrop": true
+        }
+      }
+    ]
+  }
+}

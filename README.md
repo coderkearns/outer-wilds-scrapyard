@@ -1,52 +1,62 @@
 # Outer Wilds Scrapyard
 
-OWML/New Horizons prototype for the ship-upgrade progression in `MOD.md`.
+Outer Wilds Scrapyard adds two ship upgrades, found as physical blueprints and installed through Slate.
 
-## Current playable slice
+## Progression
 
-- Adds Scrapyard Relay near Timber Hearth and Brittle Hollow Relay near Brittle Hollow.
-- Spawns Slate's default shipyard on Scrapyard Relay.
-- Places a Hearthian recorder at each relay; each carries a separately attributed design.
-- Engine blueprint is Nomai-derived; gyroscope design is Owlk-derived from the Stranger's rotating ringworld.
-- Picking up a blueprint reveals the shared `Ship Blueprints` ship-log entry.
-- Slate has a one-time dialogue response for each discovered design.
-- The engine blueprint increases translational thrust by 25%; the gyroscope blueprint increases rotational thrust by 20%.
-- Each unlocked upgrade reapplies once when the solar-system scene loads.
+1. Pick up a blueprint and keep holding it.
+2. Talk to Slate and choose **I found a blueprint!**
+3. Read his installation dialogue.
+4. Open the **Ship Upgrades** ship-log mode and select an upgrade.
+5. Press Interact to switch it on or off.
 
-Both sites use Hearthian recorder props; no faction-specific blueprint art is bundled. The custom ship model, Timber Hearth scrapyard, paint/custom parts, and more upgrades remain unimplemented. Slate responds to discovered Nomai and Owlk-derived designs.
+Unlocked upgrades persist per save. Both start off.
+
+## Upgrade effects
+
+- **Nomai engine thrust**: increases translational thrust by 25%.
+- **Owlk gyroscope**: increases rotational thrust by 20%.
+
+## Blueprint locations
+
+- **Timber Hearth**: beside the village launch-tower campfire. Nomai engine thrust.
+- **Brittle Hollow**: at the Escape Pod crash site. Owlk gyroscope.
 
 ## Requirements
 
 - Outer Wilds 1.1.16.1372
 - OWML 2.16.3
 - New Horizons 1.29.9
-- Slate's Shipyard 0.2.1
-- .NET SDK with .NET Framework 4.8 targeting support
-
-New Horizons 1.29.9 and Slate's Shipyard 0.2.1 are installed in the mounted Windows OWML setup. For other setups, install Slate through [OWML Mod Manager](owmods://install-mod/Locochoco.SlateShipyard) or download [release 0.2.1](https://github.com/loco-choco/SlateShipyard/releases/download/v0.2.1/Locochoco.SlateShipyard.zip).
+- Custom Ship Log Modes 1.2.1
+- Mono `mcs` compiler and OWML/game assemblies
 
 ## Build and install
 
-Close Outer Wilds before installing. Build the mod with `dotnet build`; the complete package is written to `bin/Debug`.
-
-Copy the package into OWML's mod directory:
+Close Outer Wilds first. Build against the assemblies in your OWML install, then copy the package:
 
 ```sh
-dotnet build
-MOD="$HOME/.local/share/OuterWildsModManager/OWML/Mods/CoderKearns.OuterWildsScrapyard"
-mkdir -p "$MOD"
+OWML="${OWML:-$HOME/.local/share/OuterWildsModManager/OWML}"
+MOD="$OWML/Mods/CoderKearns.OuterWildsScrapyard"
+mkdir -p bin/Debug/planets "$MOD/planets"
+
+mcs -target:library -langversion:latest \
+  -out:bin/Debug/OuterWildsScrapyard.dll \
+  -r:"$OWML/netstandard.dll" \
+  -r:"$OWML/Assembly-CSharp.dll" \
+  -r:"$OWML/OWML.Common.dll" \
+  -r:"$OWML/OWML.ModHelper.dll" \
+  -r:"$OWML/0Harmony.dll" \
+  -r:"$OWML/UnityEngine.dll" \
+  -r:"$OWML/UnityEngine.CoreModule.dll" \
+  -r:"$OWML/UnityEngine.UIModule.dll" \
+  -r:"$OWML/UnityEngine.UI.dll" \
+  -r:"$OWML/UnityEngine.InputLegacyModule.dll" \
+  -r:"$OWML/UnityEngine.TextRenderingModule.dll" \
+  *.cs
+
+cp manifest.json addon-manifest.json default-config.json bin/Debug/
+cp planets/*.json planets/*.xml bin/Debug/planets/
 cp -a bin/Debug/. "$MOD/"
 ```
 
-If OWML uses another location, set `MOD` to that installation's `OWML/Mods/CoderKearns.OuterWildsScrapyard` directory. Copy the full output, including `manifest.json` and `planets/`. Copying over an existing install preserves user `config.json`. Keep New Horizons and Slate's Shipyard enabled.
-
-## In-game check
-
-With both dependencies enabled, start a save, visit Scrapyard Relay, and confirm Slate's shipyard appears. Pick up either recorder, talk to Slate in the village, then board the ship and confirm its thrust upgrade. Check OWML logs for malformed config or missing prop-path errors.
-
-## Current limits
-
-- Both New Horizons and Slate's Shipyard are required.
-- No Unity editor; custom ship model and Timber Hearth scrapyard remain unfinished.
-- `dotnet` is unavailable; source compilation used Mono against the mounted Windows game and OWML assemblies.
-- In-game checks remain unrun; this environment cannot launch the Windows game.
+Set `OWML` to another OWML install root if needed. Enable New Horizons and Custom Ship Log Modes in OWML Mod Manager.

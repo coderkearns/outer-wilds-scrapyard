@@ -4,18 +4,22 @@
   "Props": {
     "details": [
       {
-        "path": "Moon_Body/Sector_THM/Interactables_THM/Prefab_HEA_Recorder/Props_HEA_Recorder_Geo",
+        "path": "BrittleHollow_Body/Sector_BH/Sector_QuantumFragment/Interactables_QuantumFragment/Surface_QRock_Shard/Prefab_NOM_Whiteboard (2)/ArcSocket/Prefab_NOM_Scroll",
+        "removeComponents": true,
         "position": {
           "x": 1.5,
           "y": 0.3,
           "z": 0
         },
+
         "isRelativeToParent": true,
         "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
         "item": {
-          "name": "Hearthian blueprint-frequency recording",
-          "itemType": "Decoration",
-          "interactRange": 3
+          "name": "Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_ENGINE_HELD",
+          "clearPickupConditionOnDrop": true
         }
       }
     ],

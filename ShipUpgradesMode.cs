@@ -1,0 +1,121 @@
+using System;
+using System.Collections.Generic;
+using CustomShipLogModes.API;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CoderKearns.OuterWildsScrapyard
+{
+    internal static class UpgradeConditions
+    {
+        public const string EngineHeld = "SCRAPYARD_ENGINE_HELD";
+        public const string EngineUnlocked = "SCRAPYARD_ENGINE_UNLOCKED";
+        public const string EngineEnabled = "SCRAPYARD_ENGINE_ENABLED";
+        public const string GyroscopeHeld = "SCRAPYARD_GYROSCOPE_HELD";
+        public const string GyroscopeUnlocked = "SCRAPYARD_GYROSCOPE_UNLOCKED";
+        public const string GyroscopeEnabled = "SCRAPYARD_GYROSCOPE_ENABLED";
+    }
+
+    public class ShipUpgradesMode : ShipLogMode
+    {
+        public const string ModeName = "Ship Upgrades";
+
+        private ICustomShipLogModesAPI _api;
+        private MonoBehaviour _itemList;
+        private ScreenPromptList _upperRightPromptList;
+        private ScreenPrompt _togglePrompt;
+        private readonly List<string> _visibleUpgradeConditions = new List<string>();
+        private bool _promptAdded;
+
+        internal void Configure(ICustomShipLogModesAPI api, MonoBehaviour itemList)
+        {
+            _api = api;
+            _itemList = itemList;
+        }
+
+        public override void Initialize(ScreenPromptList centerPromptList, ScreenPromptList upperRightPromptList, OWAudioSource oneShotSource)
+        {
+            _upperRightPromptList = upperRightPromptList;
+            _togglePrompt = new ScreenPrompt(InputLibrary.interact, "Toggle upgrade");
+            _api.ItemListSetName(_itemList, ModeName);
+        }
+
+        public override void EnterMode(string entryID = "", List<ShipLogFact> revealQueue = null)
+        {
+            _api.ItemListOpen(_itemList);
+            RefreshItems();
+            UpdatePrompt();
+        }
+
+        public override void ExitMode()
+        {
+            _api.ItemListClose(_itemList);
+            if (_promptAdded)
+            {
+                Locator.GetPromptManager().RemoveScreenPrompt(_togglePrompt);
+                _promptAdded = false;
+            }
+        }
+
+        public override void OnEnterComputer() { }
+        public override void OnExitComputer() { }
+
+        public override void UpdateMode()
+        {
+            _api.ItemListUpdateList(_itemList);
+            if (_visibleUpgradeConditions.Count == 0 || !OWInput.IsNewlyPressed(InputLibrary.interact)) return;
+
+            int index = _api.ItemListGetSelectedIndex(_itemList);
+            if (index < 0 || index >= _visibleUpgradeConditions.Count) return;
+
+            string enabledCondition = _visibleUpgradeConditions[index];
+            PlayerData.SetPersistentCondition(enabledCondition, !PlayerData.GetPersistentCondition(enabledCondition));
+            RefreshItems();
+        }
+
+        public override bool AllowModeSwap() => true;
+        public override bool AllowCancelInput() => true;
+        public override string GetFocusedEntryID() => string.Empty;
+
+        private void RefreshItems()
+        {
+            int selectedIndex = _api.ItemListGetSelectedIndex(_itemList);
+            _visibleUpgradeConditions.Clear();
+            var items = new List<Tuple<string, bool, bool, bool>>();
+
+            AddUpgrade(items, "Nomai engine thrust", UpgradeConditions.EngineUnlocked, UpgradeConditions.EngineEnabled);
+            AddUpgrade(items, "Owlk gyroscope", UpgradeConditions.GyroscopeUnlocked, UpgradeConditions.GyroscopeEnabled);
+
+            if (items.Count == 0) items.Add(Tuple.Create("Find blueprints to unlock upgrades", false, false, false));
+            selectedIndex = Mathf.Clamp(selectedIndex, 0, items.Count - 1);
+            _api.ItemListSetItems(_itemList, items);
+            _api.ItemListSetSelectedIndex(_itemList, selectedIndex);
+            _api.ItemListUpdateListUI(_itemList);
+        }
+
+        private void AddUpgrade(List<Tuple<string, bool, bool, bool>> items, string label, string unlockedCondition, string enabledCondition)
+        {
+            if (!PlayerData.GetPersistentCondition(unlockedCondition)) return;
+
+            bool enabled = PlayerData.GetPersistentCondition(enabledCondition);
+            _visibleUpgradeConditions.Add(enabledCondition);
+            items.Add(Tuple.Create(label + (enabled ? ": ON" : ": OFF"), false, false, false));
+        }
+
+        private void UpdatePrompt()
+        {
+            bool shouldShow = _visibleUpgradeConditions.Count > 0;
+            if (shouldShow == _promptAdded) return;
+
+            if (shouldShow)
+            {
+                Locator.GetPromptManager().AddScreenPrompt(_togglePrompt, _upperRightPromptList, TextAnchor.MiddleRight);
+            }
+            else
+            {
+                Locator.GetPromptManager().RemoveScreenPrompt(_togglePrompt);
+            }
+            _promptAdded = shouldShow;
+        }
+    }
+}
