@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "ConstructionYardIsland",
+  "Props": {
+    "details": [
+      {
+        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
+        "position": {
+          "x": 5.541271,
+          "y": 7.368293,
+          "z": 54.82262
+        },
+        "rotation": {
+          "x": 3.023139,
+          "y": 327.1195,
+          "z": 357.2328
+        },
+        "item": {
+          "name": "Scout Cannon Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_SCOUT_CANNON_HELD",
+          "clearPickupConditionOnDrop": true
+        }
+      }
+    ]
+  }
+}

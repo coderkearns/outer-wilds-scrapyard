@@ -7,7 +7,7 @@ OUT="$ROOT/bin/Debug"
 
 cd "$ROOT"
 rm -rf "$OUT"
-mkdir -p "$OUT/planets"
+mkdir -p "$OUT/planets" "$OUT/optional"
 
 mcs -target:library -langversion:latest \
   -out:"$OUT/OuterWildsScrapyard.dll" \
@@ -26,3 +26,4 @@ mcs -target:library -langversion:latest \
 
 cp manifest.json addon-manifest.json default-config.json "$OUT/"
 cp planets/* "$OUT/planets/"
+cp optional/* "$OUT/optional/"

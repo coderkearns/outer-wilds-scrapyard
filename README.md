@@ -1,6 +1,6 @@
 # Outer Wilds Scrapyard
 
-Find six blueprints, bring them to Slate, and customize your ship with new upgrades.
+Find six blueprints, bring them to Slate, and customize your ship.
 
 ![Ship with a custom hull color](images/ship-paint.png)
 
@@ -19,15 +19,22 @@ Carry a blueprint to Slate and choose **I found a blueprint!**. Finish his dialo
 
 ![Ship Upgrades menu showing upgrade controls](images/upgrade-controls.png)
 
-Five blueprints are beside the campfire by Timber Hearth's launch tower. Find the sixth at Brittle Hollow's Escape Pod crash site.
+Where to find each blueprint:
+
+- **Ship Color** — at the launch-tower campfire on Timber Hearth.
+- **Hull Armor** — near the Hanging City shortcut entrance on Brittle Hollow.
+- **Scout Cannon** — in Giant's Deep's Construction Yard.
+- **Nomai Engine Thrust** — on top of Ember Twin's High Energy Lab.
+- **Stealth Engine** — inside the Vessel in Dark Bramble.
+- **Owlk Gyroscope** — on a box in the Stranger's Light Side Docking Bay (Echoes of the Eye required).
 
 ## Upgrades
 
-- **Nomai engine thrust** — doubles engine thrust.
-- **Owlk gyroscope** — increases rotational thrust by 20%.
-- **Stealth engine** — mutes thruster audio and thrust noise without reducing thrust. Impacts can still make noise.
-- **Hull armor** — halves impact speed used in ship collision damage checks while enabled.
-- **Scout cannon** — launches the scout at four times normal speed. Scout hits stun and knock back anglerfish; ship collisions use normal ship damage.
-- **Ship color** — cycles through eight hull colors. Your selection persists per save.
+- **Ship Color** — cycles through eight hull colors. Your selection persists per save.
+- **Hull Armor** — halves impact speed used in ship collision damage checks while enabled.
+- **Scout Cannon** — launches the scout at four times normal speed. Scout hits stun and knock back anglerfish; ship collisions use normal ship damage.
+- **Nomai Engine Thrust** — doubles engine thrust.
+- **Stealth Engine** — mutes thruster audio and thrust noise without reducing thrust. Impacts can still make noise.
+- **Owlk Gyroscope** — increases rotational thrust by 20%.
 
 For build and development instructions, see [CONTRIBUTING.md](CONTRIBUTING.md).

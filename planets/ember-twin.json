@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "CAVE_TWIN",
+  "Props": {
+    "details": [
+      {
+        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
+        "position": {
+          "x": 113.9617,
+          "y": 73.04628,
+          "z": 97.23342
+        },
+        "rotation": {
+          "x": 9.184089,
+          "y": 323.0657,
+          "z": 294.3626
+        },
+        "item": {
+          "name": "Nomai Engine Thrust Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_ENGINE_HELD",
+          "clearPickupConditionOnDrop": true
+        }
+      }
+    ]
+  }
+}

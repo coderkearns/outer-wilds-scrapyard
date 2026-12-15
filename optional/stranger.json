@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "RINGWORLD",
+  "Props": {
+    "details": [
+      {
+        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
+        "position": {
+          "x": 73.32647,
+          "y": 123.9595,
+          "z": -284.693
+        },
+        "rotation": {
+          "x": 306.4228,
+          "y": 76.35661,
+          "z": 88.89564
+        },
+        "item": {
+          "name": "Owlk Gyroscope Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_GYROSCOPE_HELD",
+          "clearPickupConditionOnDrop": true
+        }
+      }
+    ]
+  }
+}

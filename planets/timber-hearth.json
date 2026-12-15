@@ -6,81 +6,15 @@
       {
         "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
         "position": {
-          "x": 1.5,
-          "y": 0.3,
-          "z": 0
+          "x": 17.31725,
+          "y": -43.89828,
+          "z": 184.9436
         },
-
-        "isRelativeToParent": true,
-        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
-        "item": {
-          "name": "Blueprint",
-          "itemType": "Blueprint",
-          "interactRange": 3,
-          "pickupCondition": "SCRAPYARD_ENGINE_HELD",
-          "clearPickupConditionOnDrop": true
-        }
-      },
-      {
-        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
-        "position": {
-          "x": 2.5,
-          "y": 0.3,
-          "z": 0
+        "rotation": {
+          "x": 40.06264,
+          "y": 107.0541,
+          "z": 107.6248
         },
-        "isRelativeToParent": true,
-        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
-        "item": {
-          "name": "Stealth Engine Blueprint",
-          "itemType": "Blueprint",
-          "interactRange": 3,
-          "pickupCondition": "SCRAPYARD_STEALTH_ENGINE_HELD",
-          "clearPickupConditionOnDrop": true
-        }
-      },
-      {
-        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
-        "position": {
-          "x": 3.5,
-          "y": 0.3,
-          "z": 0
-        },
-        "isRelativeToParent": true,
-        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
-        "item": {
-          "name": "Hull Armor Blueprint",
-          "itemType": "Blueprint",
-          "interactRange": 3,
-          "pickupCondition": "SCRAPYARD_HULL_ARMOR_HELD",
-          "clearPickupConditionOnDrop": true
-        }
-      },
-      {
-        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
-        "position": {
-          "x": 4.5,
-          "y": 0.3,
-          "z": 0
-        },
-        "isRelativeToParent": true,
-        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
-        "item": {
-          "name": "Scout Cannon Blueprint",
-          "itemType": "Blueprint",
-          "interactRange": 3,
-          "pickupCondition": "SCRAPYARD_SCOUT_CANNON_HELD",
-          "clearPickupConditionOnDrop": true
-        }
-      },
-      {
-        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
-        "position": {
-          "x": 5.5,
-          "y": 0.3,
-          "z": 0
-        },
-        "isRelativeToParent": true,
-        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
         "item": {
           "name": "Ship Color Blueprint",
           "itemType": "Blueprint",

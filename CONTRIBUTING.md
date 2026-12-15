@@ -2,7 +2,8 @@
 
 ## Project overview
 
-Outer Wilds Scrapyard adds six physical blueprints through New Horizons: five at Timber Hearth's launch-tower campfire and one at Brittle Hollow's Escape Pod crash site. Each blueprint uses the vanilla Hearthian paper prop. Slate's dialogue checks the held blueprint and unlocks its upgrade; Custom Ship Log Modes provides the persistent Ship Upgrades menu.
+Outer Wilds Scrapyard adds six physical blueprints for six upgrades through New Horizons. Ship Color is at Timber Hearth's launch-tower campfire; Hull Armor is at Brittle Hollow's Hanging City entrance; Stealth Engine is inside the Vessel in Dark Bramble; Owlk Gyroscope is at the Stranger's Light Side Docking Bay when Echoes of the Eye is installed; Scout Cannon is at Giant's Deep's Construction Yard; Nomai Engine Thrust is outside Ember Twin's High Energy Lab. Each blueprint uses the vanilla Hearthian paper prop. Slate's dialogue checks the held blueprint and unlocks its upgrade; Custom Ship Log Modes provides the persistent Ship Upgrades menu.
+
 
 Source map:
 

@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using System.Reflection;
 using Object = UnityEngine.Object;
@@ -38,6 +39,8 @@ namespace CoderKearns.OuterWildsScrapyard
         internal static OuterWildsScrapyard Instance { get; private set; }
 
         private ICustomShipLogModesAPI _shipLogModes;
+        private INewHorizons _newHorizons;
+        private bool _strangerBlueprintChecked;
         private bool _inSolarSystem;
         private bool _modeSetupRequested;
         private float _nextCheckTime;
@@ -59,6 +62,7 @@ namespace CoderKearns.OuterWildsScrapyard
                 return;
             }
 
+            _newHorizons = newHorizons;
             newHorizons.LoadConfigs(this);
             _shipLogModes = ModHelper.Interaction.TryGetModApi<ICustomShipLogModesAPI>("dgarro.CustomShipLogModes");
             if (_shipLogModes == null)
@@ -73,6 +77,7 @@ namespace CoderKearns.OuterWildsScrapyard
 
         public void Update()
         {
+            LoadStrangerBlueprintWhenDlcIsOwned();
             if (!_inSolarSystem || Time.unscaledTime < _nextCheckTime) return;
             _nextCheckTime = Time.unscaledTime + 1f;
 
@@ -98,6 +103,20 @@ namespace CoderKearns.OuterWildsScrapyard
 
             SetThrust(MaxTranslationalThrustField, model, _baseTranslationalThrust, engineEnabled ? 2f : 1f);
             SetThrust(MaxRotationalThrustField, model, _baseRotationalThrust, gyroscopeEnabled ? 1.2f : 1f);
+        }
+
+        private void LoadStrangerBlueprintWhenDlcIsOwned()
+        {
+            if (_newHorizons == null || _strangerBlueprintChecked) return;
+
+            var ownership = EntitlementsManager.IsDlcOwned();
+            if (ownership == EntitlementsManager.AsyncOwnershipStatus.NotReady) return;
+
+            _strangerBlueprintChecked = true;
+            if (ownership != EntitlementsManager.AsyncOwnershipStatus.Owned) return;
+
+            string configPath = Path.Combine(ModHelper.Manifest.ModFolderPath, "optional", "stranger.json");
+            _newHorizons.CreatePlanet(File.ReadAllText(configPath), this);
         }
 
         private static void SetThrust(FieldInfo field, ThrusterModel model, float baseline, float multiplier)

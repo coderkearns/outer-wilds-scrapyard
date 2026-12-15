@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Outer-Wilds-New-Horizons/new-horizons/main/NewHorizons/Schemas/body_schema.json",
+  "name": "DB_VesselDimension",
+  "Props": {
+    "details": [
+      {
+        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
+        "position": {
+          "x": 176.5585,
+          "y": 11.88073,
+          "z": -17.17175
+        },
+        "rotation": {
+          "x": 6.283465,
+          "y": 276.3507,
+          "z": 347.7963
+        },
+        "item": {
+          "name": "Stealth Engine Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_STEALTH_ENGINE_HELD",
+          "clearPickupConditionOnDrop": true
+        }
+      }
+    ]
+  }
+}

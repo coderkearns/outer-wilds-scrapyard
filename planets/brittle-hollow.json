@@ -6,17 +6,20 @@
       {
         "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
         "position": {
-          "x": 0.5,
-          "y": 0.8,
-          "z": 1.5
+          "x": -39.47115,
+          "y": 188.3514,
+          "z": -9.458664
         },
-        "isRelativeToParent": true,
-        "parentPath": "Sector_BH/Sector_EscapePodCrashSite/Sector_CrashFragment/Interactables_CrashFragment/Prefab_NOM_Recorder/Props_NOM_Recorder",
+        "rotation": {
+          "x": 3.138351,
+          "y": 160.4356,
+          "z": 348.6234
+        },
         "item": {
-          "name": "Blueprint",
+          "name": "Hull Armor Blueprint",
           "itemType": "Blueprint",
           "interactRange": 3,
-          "pickupCondition": "SCRAPYARD_GYROSCOPE_HELD",
+          "pickupCondition": "SCRAPYARD_HULL_ARMOR_HELD",
           "clearPickupConditionOnDrop": true
         }
       }
