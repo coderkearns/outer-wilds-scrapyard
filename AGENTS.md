@@ -5,6 +5,7 @@
 - `OuterWildsScrapyard.cs`: OWML entry point, thrust multipliers, Harmony patches for ship audio/noise, and ship-log setup.
 - `ShipUpgradesMode.cs`: persistent blueprint conditions and upgrade toggle UI.
 - `planets/*.json`: New Horizons blueprint placements; `planets/slate-scrapyard-dialogue.xml`: Slate unlock dialogue.
+- [OW Object Browser](https://raicuparta.github.io/ow-object-browser/): search game hierarchy paths for New Horizons props.
 - `README.md`: supported versions, build/install command, player progression.
 - Target: .NET Framework 4.8; OWML 2.16.3 and Outer Wilds 1.1.16.1372.
 

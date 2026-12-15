@@ -42,7 +42,7 @@ Unlocked upgrades persist per save. Both start off.
 
 - **Timber Hearth**: beside the village launch-tower campfire. Nomai engine thrust, stealth engine, hull armor, and scout cannon.
 - **Brittle Hollow**: at the Escape Pod crash site. Owlk gyroscope.
-- Blueprints use a plain Nomai vase model, not scrolls copied from a whiteboard.
+- Blueprints use the vanilla Hearthian paper prop, not Nomai vases or whiteboard scrolls.
 
 ## Verify in game
 

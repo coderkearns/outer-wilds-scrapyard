@@ -2,7 +2,8 @@
 
 ## Current implementation
 
-- New Horizons adds five physical blueprint artifacts: four beside the Timber Hearth launch-tower campfire and an Owlk gyroscope design at Brittle Hollow's Escape Pod crash site. Artifacts use a plain Nomai vase model instead of whiteboard scrolls.
+- New Horizons adds five physical blueprint artifacts: four beside the Timber Hearth launch-tower campfire and an Owlk gyroscope design at Brittle Hollow's Escape Pod crash site. All use the vanilla Hearthian paper prop instead of Nomai vases.
+- `assets/ship-sketch.blend` and `assets/ship-sketch.glb` contain a custom Scout-ship paper sketch; the game still uses its vanilla paper prop because custom geometry needs an NH AssetBundle.
 - Slate's options appear only while the matching blueprint is held. Completing his dialogue unlocks that upgrade for the save.
 - Custom Ship Log Modes provides the always-available Ship Upgrades mode. Unlocked upgrades start disabled and can be toggled there.
 - Engine thrust doubles translational thrust; gyroscope increases rotational thrust by 20%.
@@ -25,6 +26,6 @@
 
 ## Current limits
 
-- Blueprint artifacts reuse a vanilla Nomai vase model; no custom artwork is bundled.
+- Blueprint artifacts reuse a vanilla Hearthian paper model; the custom Blender sketch remains source artwork because New Horizons requires a Unity AssetBundle to load custom geometry.
 - Anglerfish have no health system; the scout cannon stuns and throws them back instead of damaging or killing them.
 - In-game checks remain unrun in this Linux workspace.
