@@ -19,31 +19,16 @@ Keep upgrade condition names consistent across C#, planet JSON, and dialogue XML
 Target: .NET Framework 4.8, OWML 2.16.3, Outer Wilds 1.1.16.1372. The repository has no test project. This workstation runs Linux; use bash/POSIX commands and Linux paths. Build with Mono `mcs` and assemblies from your OWML installation:
 
 ```sh
-OWML="${OWML:-$HOME/.local/share/OuterWildsModManager/OWML}"
-MOD="$OWML/Mods/CoderKearns.OuterWildsScrapyard"
-mkdir -p bin/Debug/planets "$MOD/planets"
-
-mcs -target:library -langversion:latest \
-  -out:bin/Debug/OuterWildsScrapyard.dll \
-  -r:"$OWML/netstandard.dll" \
-  -r:"$OWML/Assembly-CSharp.dll" \
-  -r:"$OWML/OWML.Common.dll" \
-  -r:"$OWML/OWML.ModHelper.dll" \
-  -r:"$OWML/0Harmony.dll" \
-  -r:"$OWML/UnityEngine.dll" \
-  -r:"$OWML/UnityEngine.CoreModule.dll" \
-  -r:"$OWML/UnityEngine.UIModule.dll" \
-  -r:"$OWML/UnityEngine.UI.dll" \
-  -r:"$OWML/UnityEngine.InputLegacyModule.dll" \
-  -r:"$OWML/UnityEngine.TextRenderingModule.dll" \
-  *.cs
-
-cp manifest.json addon-manifest.json default-config.json bin/Debug/
-cp planets/*.json planets/*.xml bin/Debug/planets/
-cp -a bin/Debug/. "$MOD/"
+scripts/build.sh
 ```
 
-Set `OWML` to another OWML install root if needed. Close Outer Wilds before replacing the DLL or assets; if it is running, do not replace loaded files. After each successful code or content build, deploy the complete package to `$OWML/Mods/CoderKearns.OuterWildsScrapyard/`. Preserve an existing `config.json`. Copy current planet JSON and XML into both `bin/Debug/planets/` and the live mod folder; compare installed files with source if content is missing. `mcs` only builds the DLL. Restart the game after copying because OWML does not hot-reload compiled code. The OWML log reports the exact config path it loaded.
+To also copy the complete build to `$OWML/Mods/CoderKearns.OuterWildsScrapyard/`, run:
+
+```sh
+scripts/deploy-live.sh
+```
+
+Set `OWML` to another OWML install root if needed. The scripts build with Mono `mcs`; `build.sh` recreates `bin/Debug/` and copies the manifest files and planet JSON/XML. `deploy-live.sh` rebuilds, then copies the package without replacing an existing `config.json`. Close Outer Wilds before deployment; do not replace loaded files. Restart the game after copying because OWML does not hot-reload compiled code. The OWML log reports the exact config path it loaded.
 
 ## In-game verification
 
@@ -71,22 +56,11 @@ Do not claim prop placement or runtime behavior is valid until checked in game. 
 
 ## GitHub releases
 
-1. Check the latest GitHub release and use the next unused semantic version in `manifest.json`.
-2. Build and deploy the complete package using the steps above; preserve `config.json`.
-3. Create the ZIP with package files at its root:
-   ```sh
-   PACKAGE="/tmp/CoderKearns.OuterWildsScrapyard.zip"
-   rm -f "$PACKAGE"
-   (cd bin/Debug && zip -r "$PACKAGE" manifest.json addon-manifest.json default-config.json OuterWildsScrapyard.dll planets)
-   ```
-4. Commit with the eval `commit` helper; do not use `git add` or `git commit`. Push the branch before publishing.
-5. Publish the ZIP and tag with GitHub CLI:
-   ```sh
-   VERSION="$(jq -r '.version' manifest.json)"
-   PACKAGE="/tmp/CoderKearns.OuterWildsScrapyard.zip"
-   gh release create "$VERSION" "$PACKAGE" --title "Outer Wilds Scrapyard $VERSION" --notes "Summarize user-visible changes and verification limits."
-   ```
-6. Verify the release page lists the expected tag and `CoderKearns.OuterWildsScrapyard.zip`.
+1. Check the latest GitHub release and set `manifest.json` to the next unused semantic version.
+2. Commit with the eval `commit` helper; do not use `git add` or `git commit`. Push the branch before publishing.
+3. Run `scripts/release.sh "Summarize user-visible changes and verification limits."`. It rebuilds `bin/Debug/`, creates `/tmp/CoderKearns.OuterWildsScrapyard.zip` with package files at its root, and publishes a GitHub release tagged with the manifest version. Set `PACKAGE` to change the ZIP path.
+4. To install that build locally, run `scripts/deploy-live.sh` separately after closing Outer Wilds. It preserves an existing `config.json`.
+5. Verify the release page lists the expected tag and `CoderKearns.OuterWildsScrapyard.zip`.
 
 ## Current limits and ideas
 
