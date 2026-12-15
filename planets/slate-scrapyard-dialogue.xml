@@ -11,6 +11,12 @@
         <DialogueTarget>SCRAPYARD_ENGINE_EXPLAIN</DialogueTarget>
       </DialogueOption>
       <DialogueOption>
+        <CancelledPersistentCondition>SCRAPYARD_STEALTH_ENGINE_UNLOCKED</CancelledPersistentCondition>
+        <RequiredCondition>SCRAPYARD_STEALTH_ENGINE_HELD</RequiredCondition>
+        <Text>I found a blueprint!</Text>
+        <DialogueTarget>SCRAPYARD_STEALTH_ENGINE_EXPLAIN</DialogueTarget>
+      </DialogueOption>
+      <DialogueOption>
         <CancelledPersistentCondition>SCRAPYARD_GYROSCOPE_UNLOCKED</CancelledPersistentCondition>
         <RequiredCondition>SCRAPYARD_GYROSCOPE_HELD</RequiredCondition>
         <Text>I found a blueprint!</Text>
@@ -45,5 +51,19 @@
       <Page>Installed! Go to the ship log to turn it on.</Page>
     </Dialogue>
     <SetPersistentCondition>SCRAPYARD_GYROSCOPE_UNLOCKED</SetPersistentCondition>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_STEALTH_ENGINE_EXPLAIN</Name>
+    <Dialogue>
+      <Page>A stealth engine blueprint! I'll silence its thrusters without reducing their power.</Page>
+    </Dialogue>
+    <DialogueTarget>SCRAPYARD_STEALTH_ENGINE_INSTALLED</DialogueTarget>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_STEALTH_ENGINE_INSTALLED</Name>
+    <Dialogue>
+      <Page>Installed! Turn it on in the Ship Upgrades ship-log mode.</Page>
+    </Dialogue>
+    <SetPersistentCondition>SCRAPYARD_STEALTH_ENGINE_UNLOCKED</SetPersistentCondition>
   </DialogueNode>
 </DialogueTree>

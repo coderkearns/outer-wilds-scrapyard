@@ -21,6 +21,24 @@
           "pickupCondition": "SCRAPYARD_ENGINE_HELD",
           "clearPickupConditionOnDrop": true
         }
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_QuantumFragment/Interactables_QuantumFragment/Surface_QRock_Shard/Prefab_NOM_Whiteboard (2)/ArcSocket/Prefab_NOM_Scroll",
+        "removeComponents": true,
+        "position": {
+          "x": 2.5,
+          "y": 0.3,
+          "z": 0
+        },
+        "isRelativeToParent": true,
+        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
+        "item": {
+          "name": "Stealth Engine Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_STEALTH_ENGINE_HELD",
+          "clearPickupConditionOnDrop": true
+        }
       }
     ],
 

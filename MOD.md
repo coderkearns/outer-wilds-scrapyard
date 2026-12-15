@@ -12,7 +12,6 @@ Some ideas for modifications:
 - bomb or laser weapons to fire at anglerfish
 - better headlights
 - better engines that go faster
-- stealth engine to be quiet and not wake anglerfist
 - warp drive technology, which you can later use to skip to the end of the game if you also have the coordinates
 - ship health upgrades so it doesn't get destroyed as easily
 - paint colors

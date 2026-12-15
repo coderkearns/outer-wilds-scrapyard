@@ -14,6 +14,9 @@ namespace CoderKearns.OuterWildsScrapyard
         public const string GyroscopeHeld = "SCRAPYARD_GYROSCOPE_HELD";
         public const string GyroscopeUnlocked = "SCRAPYARD_GYROSCOPE_UNLOCKED";
         public const string GyroscopeEnabled = "SCRAPYARD_GYROSCOPE_ENABLED";
+        public const string StealthEngineHeld = "SCRAPYARD_STEALTH_ENGINE_HELD";
+        public const string StealthEngineUnlocked = "SCRAPYARD_STEALTH_ENGINE_UNLOCKED";
+        public const string StealthEngineEnabled = "SCRAPYARD_STEALTH_ENGINE_ENABLED";
     }
 
     public class ShipUpgradesMode : ShipLogMode
@@ -87,6 +90,7 @@ namespace CoderKearns.OuterWildsScrapyard
 
             AddUpgrade(items, "Nomai engine thrust", "Doubles engine thrust power.", UpgradeConditions.EngineUnlocked, UpgradeConditions.EngineEnabled);
             AddUpgrade(items, "Owlk gyroscope", "Increases rotational thrust by 20%.", UpgradeConditions.GyroscopeUnlocked, UpgradeConditions.GyroscopeEnabled);
+            AddUpgrade(items, "Stealth engine", "Mutes ship thruster audio without reducing thrust.", UpgradeConditions.StealthEngineUnlocked, UpgradeConditions.StealthEngineEnabled);
 
             if (items.Count == 0)
             {

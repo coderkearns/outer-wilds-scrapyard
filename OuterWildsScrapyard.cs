@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Reflection;
 using CustomShipLogModes.API;
 using HarmonyLib;
@@ -15,6 +16,10 @@ namespace CoderKearns.OuterWildsScrapyard
             typeof(ThrusterModel).GetField("_maxTranslationalThrust", BindingFlags.Instance | BindingFlags.NonPublic);
         private static readonly FieldInfo MaxRotationalThrustField =
             typeof(ThrusterModel).GetField("_maxRotationalThrust", BindingFlags.Instance | BindingFlags.NonPublic);
+        internal static readonly FieldInfo[] ThrusterAudioSources =
+            typeof(ShipThrusterAudio).GetFields(BindingFlags.Instance | BindingFlags.NonPublic)
+                .Where(field => field.FieldType == typeof(OWAudioSource))
+                .ToArray();
 
         internal static OuterWildsScrapyard Instance { get; private set; }
 
@@ -113,6 +118,41 @@ namespace CoderKearns.OuterWildsScrapyard
             LoadManager.OnStartSceneLoad -= OnStartSceneLoad;
             LoadManager.OnCompleteSceneLoad -= OnCompleteSceneLoad;
             if (Instance == this) Instance = null;
+        }
+    }
+
+    [HarmonyPatch(typeof(ShipNoiseMaker), "Update")]
+    internal static class StealthEngineNoisePatch
+    {
+        private static readonly FieldInfo NoiseRadiusField =
+            typeof(NoiseMaker).GetField("_noiseRadius", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly FieldInfo ImpactNoiseRadiusField =
+            typeof(ShipNoiseMaker).GetField("_impactNoiseRadius", BindingFlags.Instance | BindingFlags.NonPublic);
+
+        [HarmonyPostfix]
+        private static void UpdatePostfix(ShipNoiseMaker __instance)
+        {
+            if (!PlayerData.GetPersistentCondition(UpgradeConditions.StealthEngineUnlocked) ||
+                !PlayerData.GetPersistentCondition(UpgradeConditions.StealthEngineEnabled)) return;
+
+            float impactNoiseRadius = (float)ImpactNoiseRadiusField.GetValue(__instance);
+            NoiseRadiusField.SetValue(__instance, impactNoiseRadius);
+        }
+    }
+
+    [HarmonyPatch(typeof(ShipThrusterAudio), "Update")]
+    internal static class StealthEngineAudioPatch
+    {
+        [HarmonyPostfix]
+        private static void UpdatePostfix(ShipThrusterAudio __instance)
+        {
+            bool stealthEnabled = PlayerData.GetPersistentCondition(UpgradeConditions.StealthEngineUnlocked) &&
+                                  PlayerData.GetPersistentCondition(UpgradeConditions.StealthEngineEnabled);
+            for (int i = 0; i < OuterWildsScrapyard.ThrusterAudioSources.Length; i++)
+            {
+                var source = OuterWildsScrapyard.ThrusterAudioSources[i].GetValue(__instance) as OWAudioSource;
+                if (source != null) source.mute = stealthEnabled;
+            }
         }
     }
 
