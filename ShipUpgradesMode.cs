@@ -23,6 +23,57 @@ namespace CoderKearns.OuterWildsScrapyard
         public const string ScoutCannonHeld = "SCRAPYARD_SCOUT_CANNON_HELD";
         public const string ScoutCannonUnlocked = "SCRAPYARD_SCOUT_CANNON_UNLOCKED";
         public const string ScoutCannonEnabled = "SCRAPYARD_SCOUT_CANNON_ENABLED";
+        public const string ShipColorHeld = "SCRAPYARD_SHIP_COLOR_HELD";
+        public const string ShipColorUnlocked = "SCRAPYARD_SHIP_COLOR_UNLOCKED";
+        public const string ShipColorChoice = "SCRAPYARD_SHIP_COLOR_CHOICE";
+    }
+
+    internal static class ShipColorCustomization
+    {
+        internal static readonly string[] Names = { "Default", "Orange", "Red", "Yellow", "Green", "Blue", "Purple", "Pink" };
+        private static readonly Color[] Colors =
+        {
+            Color.white,
+            new Color32(255, 140, 45, 255),
+            new Color32(220, 65, 65, 255),
+            new Color32(245, 210, 65, 255),
+            new Color32(105, 180, 105, 255),
+            new Color32(80, 135, 220, 255),
+            new Color32(165, 105, 205, 255),
+            new Color32(230, 115, 165, 255)
+        };
+        private static readonly string[] Conditions =
+        {
+            null,
+            "SCRAPYARD_SHIP_COLOR_ORANGE",
+            "SCRAPYARD_SHIP_COLOR_RED",
+            "SCRAPYARD_SHIP_COLOR_YELLOW",
+            "SCRAPYARD_SHIP_COLOR_GREEN",
+            "SCRAPYARD_SHIP_COLOR_BLUE",
+            "SCRAPYARD_SHIP_COLOR_PURPLE",
+            "SCRAPYARD_SHIP_COLOR_PINK"
+        };
+
+        internal static int CurrentIndex()
+        {
+            for (int i = 1; i < Conditions.Length; i++)
+            {
+                if (PlayerData.GetPersistentCondition(Conditions[i])) return i;
+            }
+            return 0;
+        }
+
+        internal static Color CurrentColor => Colors[CurrentIndex()];
+
+        internal static void Cycle()
+        {
+            int next = (CurrentIndex() + 1) % Names.Length;
+            for (int i = 1; i < Conditions.Length; i++)
+            {
+                PlayerData.SetPersistentCondition(Conditions[i], i == next);
+            }
+            if (OuterWildsScrapyard.Instance != null) OuterWildsScrapyard.Instance.ApplyShipColor();
+        }
     }
 
     public class ShipUpgradesMode : ShipLogMode
@@ -46,7 +97,7 @@ namespace CoderKearns.OuterWildsScrapyard
         public override void Initialize(ScreenPromptList centerPromptList, ScreenPromptList upperRightPromptList, OWAudioSource oneShotSource)
         {
             _upperRightPromptList = upperRightPromptList;
-            _togglePrompt = new ScreenPrompt(InputLibrary.interact, "Toggle upgrade");
+            _togglePrompt = new ScreenPrompt(InputLibrary.interact, "Toggle upgrade / change color");
             _api.ItemListSetName(_itemList, ModeName);
         }
 
@@ -79,7 +130,14 @@ namespace CoderKearns.OuterWildsScrapyard
             if (index < 0 || index >= _visibleUpgradeConditions.Count) return;
 
             string enabledCondition = _visibleUpgradeConditions[index];
-            PlayerData.SetPersistentCondition(enabledCondition, !PlayerData.GetPersistentCondition(enabledCondition));
+            if (enabledCondition == UpgradeConditions.ShipColorChoice)
+            {
+                ShipColorCustomization.Cycle();
+            }
+            else
+            {
+                PlayerData.SetPersistentCondition(enabledCondition, !PlayerData.GetPersistentCondition(enabledCondition));
+            }
             RefreshItems();
         }
 
@@ -99,6 +157,7 @@ namespace CoderKearns.OuterWildsScrapyard
             AddUpgrade(items, "Stealth engine", "Mutes ship thruster audio without reducing thrust.", UpgradeConditions.StealthEngineUnlocked, UpgradeConditions.StealthEngineEnabled);
             AddUpgrade(items, "Hull armor", "Halves the impact speed used in ship collision damage checks.", UpgradeConditions.HullArmorUnlocked, UpgradeConditions.HullArmorEnabled);
             AddUpgrade(items, "Scout cannon", "Launches the scout at four times normal speed and stuns anglerfish on impact.", UpgradeConditions.ScoutCannonUnlocked, UpgradeConditions.ScoutCannonEnabled);
+            AddShipColorChoice(items);
 
             if (items.Count == 0)
             {
@@ -110,6 +169,16 @@ namespace CoderKearns.OuterWildsScrapyard
             _api.ItemListSetSelectedIndex(_itemList, selectedIndex);
             _api.ItemListUpdateListUI(_itemList);
             UpdateDescription();
+        }
+
+        private void AddShipColorChoice(List<Tuple<string, bool, bool, bool>> items)
+        {
+            if (!PlayerData.GetPersistentCondition(UpgradeConditions.ShipColorUnlocked)) return;
+
+            int colorIndex = ShipColorCustomization.CurrentIndex();
+            _visibleUpgradeConditions.Add(UpgradeConditions.ShipColorChoice);
+            _visibleUpgradeDescriptions.Add("Changes the ship's exterior color immediately. Color choice persists per save.");
+            items.Add(Tuple.Create("Ship color: " + ShipColorCustomization.Names[colorIndex], false, false, false));
         }
 
         private void UpdateDescription()

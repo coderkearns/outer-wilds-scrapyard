@@ -44,6 +44,8 @@ namespace CoderKearns.OuterWildsScrapyard
         private ThrusterModel _cachedModel;
         private float _baseTranslationalThrust;
         private float _baseRotationalThrust;
+        private Material _shipHullMaterial;
+        private int _appliedShipColor = -1;
 
         public void Start()
         {
@@ -74,6 +76,8 @@ namespace CoderKearns.OuterWildsScrapyard
             if (!_inSolarSystem || Time.unscaledTime < _nextCheckTime) return;
             _nextCheckTime = Time.unscaledTime + 1f;
 
+            ApplyShipColor();
+
             var component = Object.FindObjectOfType<ShipThrusterComponent>();
             if (component == null) return;
 
@@ -103,6 +107,31 @@ namespace CoderKearns.OuterWildsScrapyard
             if (!Mathf.Approximately(current, desired)) field.SetValue(model, desired);
         }
 
+        internal void ApplyShipColor()
+        {
+            if (!PlayerData.GetPersistentCondition(UpgradeConditions.ShipColorUnlocked)) return;
+
+            Transform ship = Locator.GetShipTransform();
+            if (ship == null) return;
+
+            Transform hull = ship.Find("Module_Cabin/Geo_Cabin/Cabin_Geometry/Cabin_Exterior");
+            MeshRenderer renderer = hull == null ? null : hull.GetComponent<MeshRenderer>();
+            if (renderer == null) return;
+
+            if (_shipHullMaterial == null)
+            {
+                Material[] materials = renderer.sharedMaterials;
+                if (materials.Length <= 3) return;
+                _shipHullMaterial = materials[3];
+            }
+
+            int colorIndex = ShipColorCustomization.CurrentIndex();
+            if (_appliedShipColor == colorIndex) return;
+
+            _shipHullMaterial.SetColor("_Color", ShipColorCustomization.CurrentColor);
+            _appliedShipColor = colorIndex;
+        }
+
         internal void SetupShipUpgradesMode()
         {
             if (_modeSetupRequested || _shipLogModes == null) return;
@@ -119,6 +148,8 @@ namespace CoderKearns.OuterWildsScrapyard
         private void OnStartSceneLoad(OWScene previousScene, OWScene newScene)
         {
             _modeSetupRequested = false;
+            _shipHullMaterial = null;
+            _appliedShipColor = -1;
         }
 
         private void OnCompleteSceneLoad(OWScene previousScene, OWScene newScene)

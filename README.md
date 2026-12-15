@@ -37,10 +37,11 @@ Unlocked upgrades persist per save. Both start off.
 - **Stealth engine**: mutes ship thruster audio and suppresses thrust noise without reducing thrust. Impacts can still make noise.
 - **Hull armor**: halves impact speed used in ship collision damage checks while enabled.
 - **Scout cannon**: launches the scout at four times normal speed. A scout hit stuns and knocks back an anglerfish; a ship collision uses normal ship damage.
+- **Ship color**: cycles the ship's exterior hull through eight colors in the Ship Upgrades ship-log mode. Color choice persists per save.
 
 ## Blueprint locations
 
-- **Timber Hearth**: beside the village launch-tower campfire. Nomai engine thrust, stealth engine, hull armor, and scout cannon.
+- **Timber Hearth**: beside the village launch-tower campfire. Nomai engine thrust, stealth engine, hull armor, scout cannon, and ship color.
 - **Brittle Hollow**: at the Escape Pod crash site. Owlk gyroscope.
 - Blueprints use the vanilla Hearthian paper prop, not Nomai vases or whiteboard scrolls.
 
@@ -51,10 +52,11 @@ Unlocked upgrades persist per save. Both start off.
 3. Toggle each upgrade and verify its listed effect; toggle it off and verify baseline behavior returns.
 4. Enable stealth, fly at full thrust near an anglerfish, and confirm the thrusters stay silent and it does not investigate.
 5. Disable stealth and confirm thruster audio returns.
-6. Enable hull armor and compare ship impact damage with armor off.
-7. Enable scout cannon; verify launch speed and ship collision damage, then hit an anglerfish and verify knockback and stun.
-8. Confirm enabled state persists after a loop and a game restart.
-9. Check OWML logs for missing prop paths, dialogue errors, or API errors.
+6. Unlock Ship Color; cycle each color and confirm the exterior hull updates and selection persists after a loop and restart.
+7. Enable hull armor and compare ship impact damage with armor off.
+8. Enable scout cannon; verify launch speed and ship collision damage, then hit an anglerfish and verify knockback and stun.
+9. Confirm enabled state persists after a loop and a game restart.
+10. Check OWML logs for missing prop paths, dialogue errors, or API errors.
 
 ## Requirements
 

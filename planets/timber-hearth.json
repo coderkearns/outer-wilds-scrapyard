@@ -71,6 +71,23 @@
           "pickupCondition": "SCRAPYARD_SCOUT_CANNON_HELD",
           "clearPickupConditionOnDrop": true
         }
+      },
+      {
+        "path": "TimberHearth_Body/Sector_TH/Sector_Village/Sector_Observatory/Interactables_Observatory/Prefab_HEA_DeepFieldExhibit/DeepFieldNotes_1/plaque_paper_1 (1)",
+        "position": {
+          "x": 5.5,
+          "y": 0.3,
+          "z": 0
+        },
+        "isRelativeToParent": true,
+        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
+        "item": {
+          "name": "Ship Color Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_SHIP_COLOR_HELD",
+          "clearPickupConditionOnDrop": true
+        }
       }
     ],
 

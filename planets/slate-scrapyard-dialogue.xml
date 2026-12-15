@@ -34,6 +34,12 @@
         <Text>I found a blueprint!</Text>
         <DialogueTarget>SCRAPYARD_SCOUT_CANNON_EXPLAIN</DialogueTarget>
       </DialogueOption>
+      <DialogueOption>
+        <CancelledPersistentCondition>SCRAPYARD_SHIP_COLOR_UNLOCKED</CancelledPersistentCondition>
+        <RequiredCondition>SCRAPYARD_SHIP_COLOR_HELD</RequiredCondition>
+        <Text>I found a blueprint!</Text>
+        <DialogueTarget>SCRAPYARD_SHIP_COLOR_EXPLAIN</DialogueTarget>
+      </DialogueOption>
     </DialogueOptionsList>
   </DialogueNode>
   <DialogueNode>
@@ -98,6 +104,20 @@
       <Page>A scout cannon design! I'll boost its launch speed and add a stunning impact against anglerfish.</Page>
     </Dialogue>
     <DialogueTarget>SCRAPYARD_SCOUT_CANNON_INSTALLED</DialogueTarget>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_SHIP_COLOR_EXPLAIN</Name>
+    <Dialogue>
+      <Page>A ship paint design! I'll recolor the outside of your ship. Pick your color in the Ship Upgrades ship-log mode.</Page>
+    </Dialogue>
+    <DialogueTarget>SCRAPYARD_SHIP_COLOR_INSTALLED</DialogueTarget>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_SHIP_COLOR_INSTALLED</Name>
+    <Dialogue>
+      <Page>Installed! Choose a hull color in the Ship Upgrades ship-log mode.</Page>
+    </Dialogue>
+    <SetPersistentCondition>SCRAPYARD_SHIP_COLOR_UNLOCKED</SetPersistentCondition>
   </DialogueNode>
   <DialogueNode>
     <Name>SCRAPYARD_SCOUT_CANNON_INSTALLED</Name>
