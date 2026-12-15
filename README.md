@@ -15,18 +15,18 @@ The mod requires Outer Wilds 1.1.16.1372 and OWML 2.16.3. The release includes t
 
 ## Find and install upgrades
 
-Carry a blueprint to Slate and choose **I found a blueprint!**. Finish his dialogue to unlock that upgrade for your save. Then open the **Ship Upgrades** ship-log mode, select an unlocked upgrade, and press Interact to toggle it. Upgrades start off and retain their state for each save.
+After the first two loops, carry a blueprint to Slate and choose **I found a blueprint!**. Finish his dialogue to unlock that upgrade for your save. Then open the **Ship Upgrades** ship-log mode, select an unlocked upgrade, and press Interact to toggle it. Upgrades start off and retain their state for each save.
 
 ![Ship Upgrades menu showing upgrade controls](images/upgrade-controls.png)
 
-Where to find each blueprint:
+Where to find each blueprint *(contains game spoilers)*:
 
 - **Ship Color** — at the launch-tower campfire on Timber Hearth.
 - **Hull Armor** — near the Hanging City shortcut entrance on Brittle Hollow.
 - **Scout Cannon** — in Giant's Deep's Construction Yard.
 - **Nomai Engine Thrust** — on top of Ember Twin's High Energy Lab.
 - **Stealth Engine** — inside the Vessel in Dark Bramble.
-- **Owlk Gyroscope** — on a box in the Stranger's Light Side Docking Bay (Echoes of the Eye required).
+- **Owlk Gyroscope** — on a box in the Stranger's sun side docking bay (Echoes of the Eye required).
 
 ## Upgrades
 
