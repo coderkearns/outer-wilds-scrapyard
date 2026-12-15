@@ -4,8 +4,7 @@
   "Props": {
     "details": [
       {
-        "path": "BrittleHollow_Body/Sector_BH/Sector_QuantumFragment/Interactables_QuantumFragment/Surface_QRock_Shard/Prefab_NOM_Whiteboard (2)/ArcSocket/Prefab_NOM_Scroll",
-        "removeComponents": true,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
         "position": {
           "x": 1.5,
           "y": 0.3,
@@ -23,8 +22,7 @@
         }
       },
       {
-        "path": "BrittleHollow_Body/Sector_BH/Sector_QuantumFragment/Interactables_QuantumFragment/Surface_QRock_Shard/Prefab_NOM_Whiteboard (2)/ArcSocket/Prefab_NOM_Scroll",
-        "removeComponents": true,
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
         "position": {
           "x": 2.5,
           "y": 0.3,
@@ -37,6 +35,40 @@
           "itemType": "Blueprint",
           "interactRange": 3,
           "pickupCondition": "SCRAPYARD_STEALTH_ENGINE_HELD",
+          "clearPickupConditionOnDrop": true
+        }
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
+        "position": {
+          "x": 3.5,
+          "y": 0.3,
+          "z": 0
+        },
+        "isRelativeToParent": true,
+        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
+        "item": {
+          "name": "Hull Armor Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_HULL_ARMOR_HELD",
+          "clearPickupConditionOnDrop": true
+        }
+      },
+      {
+        "path": "BrittleHollow_Body/Sector_BH/Sector_NorthHemisphere/Sector_NorthPole/Sector_HangingCity/Sector_HangingCity_BlackHoleForge/BlackHoleForgePivot/Props_BlackHoleForge/Prefab_NOM_VaseThick",
+        "position": {
+          "x": 4.5,
+          "y": 0.3,
+          "z": 0
+        },
+        "isRelativeToParent": true,
+        "parentPath": "Sector_TH/Sector_Village/Interactables_Village/LaunchTower/Effects_HEA_Campfire/Props_HEA_Campfire",
+        "item": {
+          "name": "Scout Cannon Blueprint",
+          "itemType": "Blueprint",
+          "interactRange": 3,
+          "pickupCondition": "SCRAPYARD_SCOUT_CANNON_HELD",
           "clearPickupConditionOnDrop": true
         }
       }

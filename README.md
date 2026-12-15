@@ -1,6 +1,6 @@
 # Outer Wilds Scrapyard
 
-Outer Wilds Scrapyard adds two ship upgrades, found as physical blueprints and installed through Slate.
+Outer Wilds Scrapyard adds five ship upgrades, found as physical blueprint artifacts and installed through Slate.
 
 ## Install from a GitHub release
 
@@ -35,22 +35,26 @@ Unlocked upgrades persist per save. Both start off.
 - **Nomai engine thrust**: doubles engine thrust power.
 - **Owlk gyroscope**: increases rotational thrust by 20%.
 - **Stealth engine**: mutes ship thruster audio and suppresses thrust noise without reducing thrust. Impacts can still make noise.
+- **Hull armor**: halves impact speed used in ship collision damage checks while enabled.
+- **Scout cannon**: launches the scout at four times normal speed. A scout hit stuns and knocks back an anglerfish; a ship collision uses normal ship damage.
 
 ## Blueprint locations
 
-- **Timber Hearth**: beside the village launch-tower campfire. Nomai engine thrust.
-- **Timber Hearth**: beside the village launch-tower campfire, offset from the Nomai engine blueprint. Stealth engine.
+- **Timber Hearth**: beside the village launch-tower campfire. Nomai engine thrust, stealth engine, hull armor, and scout cannon.
 - **Brittle Hollow**: at the Escape Pod crash site. Owlk gyroscope.
+- Blueprints use a plain Nomai vase model, not scrolls copied from a whiteboard.
 
 ## Verify in game
 
-1. Pick up each scroll and confirm Slate offers **I found a blueprint!** only while it is held.
+1. Pick up each blueprint artifact and confirm Slate offers **I found a blueprint!** only while it is held.
 2. Complete Slate's dialogue and confirm the upgrade appears in Ship Upgrades.
-3. Toggle each upgrade and verify its thrust effect; toggle it off and verify baseline thrust returns.
+3. Toggle each upgrade and verify its listed effect; toggle it off and verify baseline behavior returns.
 4. Enable stealth, fly at full thrust near an anglerfish, and confirm the thrusters stay silent and it does not investigate.
 5. Disable stealth and confirm thruster audio returns.
-6. Confirm enabled state persists after a loop and a game restart.
-7. Check OWML logs for missing prop paths, dialogue errors, or API errors.
+6. Enable hull armor and compare ship impact damage with armor off.
+7. Enable scout cannon; verify launch speed and ship collision damage, then hit an anglerfish and verify knockback and stun.
+8. Confirm enabled state persists after a loop and a game restart.
+9. Check OWML logs for missing prop paths, dialogue errors, or API errors.
 
 ## Requirements
 

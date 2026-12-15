@@ -10,11 +10,32 @@
 
 ## Build and install
 
-The repository has no test project. Follow the `mcs` command in `README.md`; its references come from `$OWML` (default: `$HOME/.local/share/OuterWildsModManager/OWML`). Build output goes to `bin/Debug/`. After building, copy output files to `$OWML/Mods/CoderKearns.OuterWildsScrapyard/` as shown in the README.
+This workstation runs Linux. Use bash/POSIX commands and Linux paths; do not give or run Windows CMD/PowerShell commands or Windows paths.
+
+The repository has no test project. Follow the `mcs` command in `README.md`; its references come from `$OWML` (default: `$HOME/.local/share/OuterWildsModManager/OWML`). Build output goes to `bin/Debug/`. After every successful code or content build, deploy the complete current package to `$OWML/Mods/CoderKearns.OuterWildsScrapyard/`; do not stop at `bin/Debug/`. Copy current planet JSON/XML into both `bin/Debug/planets/` and the live mod folder. Preserve `config.json`. If Outer Wilds is running, do not replace loaded files; ask the user to close it, then deploy.
 
 Close Outer Wilds before replacing the DLL or assets. OWML does not hot-reload this mod's compiled code; restart the game after copying. Preserve `config.json` when updating an existing install, and remove obsolete mod files as the README directs.
 
 `mcs` only compiles the DLL. Copy the current `planets/*.json` and `planets/*.xml` into both `bin/Debug/planets/` and the installed mod directory; compare the installed files with the source when content is missing. The OWML log reports the exact config path it loaded.
+
+## GitHub releases
+
+1. Check the latest GitHub release and use the next unused semantic version in `manifest.json`.
+2. Build and deploy the package using the steps above; preserve `config.json`.
+3. Create the ZIP with package files at its root:
+   ```sh
+   PACKAGE="/tmp/CoderKearns.OuterWildsScrapyard.zip"
+   rm -f "$PACKAGE"
+   (cd bin/Debug && zip -r "$PACKAGE" manifest.json addon-manifest.json default-config.json OuterWildsScrapyard.dll planets)
+   ```
+4. Commit with the eval `commit` helper; do not use `git add` or `git commit`. Push the branch before publishing.
+5. Publish the ZIP and tag with GitHub CLI:
+   ```sh
+   VERSION="$(jq -r '.version' manifest.json)"
+   PACKAGE="/tmp/CoderKearns.OuterWildsScrapyard.zip"
+   gh release create "$VERSION" "$PACKAGE" --title "Outer Wilds Scrapyard $VERSION" --notes "Summarize user-visible changes and verification limits."
+   ```
+6. Verify the release page lists the expected tag and `CoderKearns.OuterWildsScrapyard.zip`.
 
 ## In-game verification
 

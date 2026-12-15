@@ -22,6 +22,18 @@
         <Text>I found a blueprint!</Text>
         <DialogueTarget>SCRAPYARD_GYROSCOPE_EXPLAIN</DialogueTarget>
       </DialogueOption>
+      <DialogueOption>
+        <CancelledPersistentCondition>SCRAPYARD_HULL_ARMOR_UNLOCKED</CancelledPersistentCondition>
+        <RequiredCondition>SCRAPYARD_HULL_ARMOR_HELD</RequiredCondition>
+        <Text>I found a blueprint!</Text>
+        <DialogueTarget>SCRAPYARD_HULL_ARMOR_EXPLAIN</DialogueTarget>
+      </DialogueOption>
+      <DialogueOption>
+        <CancelledPersistentCondition>SCRAPYARD_SCOUT_CANNON_UNLOCKED</CancelledPersistentCondition>
+        <RequiredCondition>SCRAPYARD_SCOUT_CANNON_HELD</RequiredCondition>
+        <Text>I found a blueprint!</Text>
+        <DialogueTarget>SCRAPYARD_SCOUT_CANNON_EXPLAIN</DialogueTarget>
+      </DialogueOption>
     </DialogueOptionsList>
   </DialogueNode>
   <DialogueNode>
@@ -65,5 +77,33 @@
       <Page>Installed! Turn it on in the Ship Upgrades ship-log mode.</Page>
     </Dialogue>
     <SetPersistentCondition>SCRAPYARD_STEALTH_ENGINE_UNLOCKED</SetPersistentCondition>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_HULL_ARMOR_EXPLAIN</Name>
+    <Dialogue>
+      <Page>A hull armor blueprint! I'll reinforce the ship so impacts do less damage.</Page>
+    </Dialogue>
+    <DialogueTarget>SCRAPYARD_HULL_ARMOR_INSTALLED</DialogueTarget>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_HULL_ARMOR_INSTALLED</Name>
+    <Dialogue>
+      <Page>Installed! Turn it on in the Ship Upgrades ship-log mode.</Page>
+    </Dialogue>
+    <SetPersistentCondition>SCRAPYARD_HULL_ARMOR_UNLOCKED</SetPersistentCondition>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_SCOUT_CANNON_EXPLAIN</Name>
+    <Dialogue>
+      <Page>A scout cannon design! I'll boost its launch speed and add a stunning impact against anglerfish.</Page>
+    </Dialogue>
+    <DialogueTarget>SCRAPYARD_SCOUT_CANNON_INSTALLED</DialogueTarget>
+  </DialogueNode>
+  <DialogueNode>
+    <Name>SCRAPYARD_SCOUT_CANNON_INSTALLED</Name>
+    <Dialogue>
+      <Page>Installed! Turn it on in the Ship Upgrades ship-log mode.</Page>
+    </Dialogue>
+    <SetPersistentCondition>SCRAPYARD_SCOUT_CANNON_UNLOCKED</SetPersistentCondition>
   </DialogueNode>
 </DialogueTree>

@@ -1,5 +1,7 @@
+using System;
 using System.Linq;
 using System.Reflection;
+using Object = UnityEngine.Object;
 using CustomShipLogModes.API;
 using HarmonyLib;
 using OWML.Common;
@@ -20,6 +22,18 @@ namespace CoderKearns.OuterWildsScrapyard
             typeof(ShipThrusterAudio).GetFields(BindingFlags.Instance | BindingFlags.NonPublic)
                 .Where(field => field.FieldType == typeof(OWAudioSource))
                 .ToArray();
+        internal static readonly FieldInfo AnglerBodyField =
+            typeof(AnglerfishController).GetField("_anglerBody", BindingFlags.Instance | BindingFlags.NonPublic);
+        internal static readonly FieldInfo AnglerStunTimerField =
+            typeof(AnglerfishController).GetField("_stunTimer", BindingFlags.Instance | BindingFlags.NonPublic);
+        internal static readonly Type AnglerStateType =
+            typeof(AnglerfishController).GetNestedType("AnglerState", BindingFlags.Public | BindingFlags.NonPublic);
+        internal static readonly MethodInfo ChangeAnglerStateMethod =
+            typeof(AnglerfishController).GetMethod("ChangeState", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
+        internal static readonly object[] StunnedStateArgument =
+            { Enum.Parse(AnglerStateType, "Stunned") };
+        internal static readonly FieldInfo ImpactSpeedField =
+            typeof(ImpactData).GetField("speed", BindingFlags.Instance | BindingFlags.Public);
 
         internal static OuterWildsScrapyard Instance { get; private set; }
 
@@ -153,6 +167,58 @@ namespace CoderKearns.OuterWildsScrapyard
                 var source = OuterWildsScrapyard.ThrusterAudioSources[i].GetValue(__instance) as OWAudioSource;
                 if (source != null) source.mute = stealthEnabled;
             }
+        }
+    }
+
+    [HarmonyPatch(typeof(ShipDamageController), "OnImpact")]
+    internal static class HullArmorPatch
+    {
+        [HarmonyPrefix]
+        private static void OnImpactPrefix(ImpactData __0)
+        {
+            if (PlayerData.GetPersistentCondition(UpgradeConditions.HullArmorUnlocked) &&
+                PlayerData.GetPersistentCondition(UpgradeConditions.HullArmorEnabled))
+            {
+                OuterWildsScrapyard.ImpactSpeedField.SetValue(__0, __0.speed * 0.5f);
+            }
+        }
+    }
+
+    [HarmonyPatch(typeof(SurveyorProbe), nameof(SurveyorProbe.Launch))]
+    internal static class ScoutCannonLaunchPatch
+    {
+        [HarmonyPrefix]
+        private static void LaunchPrefix(ref Vector3 __1)
+        {
+            if (!PlayerData.GetPersistentCondition(UpgradeConditions.ScoutCannonUnlocked) ||
+                !PlayerData.GetPersistentCondition(UpgradeConditions.ScoutCannonEnabled)) return;
+
+            Vector3 inheritedVelocity = Locator.GetPlayerTransform().GetAttachedOWRigidbody(false).GetVelocity();
+            __1 = inheritedVelocity + (__1 - inheritedVelocity) * 4f;
+        }
+    }
+
+    [HarmonyPatch(typeof(AnglerfishController), "OnImpact")]
+    internal static class ScoutCannonImpactPatch
+    {
+        [HarmonyPostfix]
+        private static void OnImpactPostfix(AnglerfishController __instance, ImpactData __0)
+        {
+            bool scoutHit = __0.thisBody != null && __0.thisBody.GetComponent<SurveyorProbe>() != null ||
+                            __0.otherBody != null && __0.otherBody.GetComponent<SurveyorProbe>() != null;
+            if (!scoutHit ||
+                !PlayerData.GetPersistentCondition(UpgradeConditions.ScoutCannonUnlocked) ||
+                !PlayerData.GetPersistentCondition(UpgradeConditions.ScoutCannonEnabled)) return;
+
+            var body = OuterWildsScrapyard.AnglerBodyField.GetValue(__instance) as OWRigidbody;
+            if (body != null)
+            {
+                Vector3 knockback = (body.GetWorldCenterOfMass() - __0.point).normalized * __0.speed * 2f;
+                body.AddImpulse(knockback);
+            }
+
+            OuterWildsScrapyard.ChangeAnglerStateMethod.Invoke(__instance, OuterWildsScrapyard.StunnedStateArgument);
+            OuterWildsScrapyard.AnglerStunTimerField.SetValue(__instance, 5f);
         }
     }
 

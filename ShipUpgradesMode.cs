@@ -17,6 +17,12 @@ namespace CoderKearns.OuterWildsScrapyard
         public const string StealthEngineHeld = "SCRAPYARD_STEALTH_ENGINE_HELD";
         public const string StealthEngineUnlocked = "SCRAPYARD_STEALTH_ENGINE_UNLOCKED";
         public const string StealthEngineEnabled = "SCRAPYARD_STEALTH_ENGINE_ENABLED";
+        public const string HullArmorHeld = "SCRAPYARD_HULL_ARMOR_HELD";
+        public const string HullArmorUnlocked = "SCRAPYARD_HULL_ARMOR_UNLOCKED";
+        public const string HullArmorEnabled = "SCRAPYARD_HULL_ARMOR_ENABLED";
+        public const string ScoutCannonHeld = "SCRAPYARD_SCOUT_CANNON_HELD";
+        public const string ScoutCannonUnlocked = "SCRAPYARD_SCOUT_CANNON_UNLOCKED";
+        public const string ScoutCannonEnabled = "SCRAPYARD_SCOUT_CANNON_ENABLED";
     }
 
     public class ShipUpgradesMode : ShipLogMode
@@ -91,6 +97,8 @@ namespace CoderKearns.OuterWildsScrapyard
             AddUpgrade(items, "Nomai engine thrust", "Doubles engine thrust power.", UpgradeConditions.EngineUnlocked, UpgradeConditions.EngineEnabled);
             AddUpgrade(items, "Owlk gyroscope", "Increases rotational thrust by 20%.", UpgradeConditions.GyroscopeUnlocked, UpgradeConditions.GyroscopeEnabled);
             AddUpgrade(items, "Stealth engine", "Mutes ship thruster audio without reducing thrust.", UpgradeConditions.StealthEngineUnlocked, UpgradeConditions.StealthEngineEnabled);
+            AddUpgrade(items, "Hull armor", "Halves the impact speed used in ship collision damage checks.", UpgradeConditions.HullArmorUnlocked, UpgradeConditions.HullArmorEnabled);
+            AddUpgrade(items, "Scout cannon", "Launches the scout at four times normal speed and stuns anglerfish on impact.", UpgradeConditions.ScoutCannonUnlocked, UpgradeConditions.ScoutCannonEnabled);
 
             if (items.Count == 0)
             {
