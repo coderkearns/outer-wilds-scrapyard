@@ -4,6 +4,14 @@ Find six blueprints, bring them to Slate, and customize your ship.
 
 ![Ship with a custom hull color](images/ship-paint.png)
 
+<a href="owmods://install-url/https://github.com/coderkearns/outer-wilds-scrapyard/releases/latest/download/CoderKearns.OuterWildsScrapyard.zip"><img src="https://img.shields.io/badge/Install%20in-OWML-6842c2?style=for-the-badge" alt="Install in OWML"></a>
+
+GitHub blocks clickable links to custom protocols. If the button does not open OWML Mod Manager, copy this link into your browser's URL bar and press Enter:
+
+`owmods://install-url/https://github.com/coderkearns/outer-wilds-scrapyard/releases/latest/download/CoderKearns.OuterWildsScrapyard.zip`
+
+The manual process below remains available:
+
 ## Install
 
 1. Close Outer Wilds.
